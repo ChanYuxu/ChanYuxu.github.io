@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Three stable endomorphism spaces characterize countably based stable bifinites, answering the Amadio–Curien question; one iteration is insufficient.">
+  <meta name="author" content="Yuxu Chen">
+  <meta name="section-label" content="The Amadio–Curien problem">
+  <meta property="article:published_time" content="2026-12-12">
+  <link rel="canonical" href="https://chanyuxu.github.io/domain-theory/amadio-curien-three-iterates/">
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/css/academic.css?v=20261123-button-spacing">
+  <title>The Amadio–Curien problem and the third stable endomorphism space | Domain Theory | Yuxu Chen</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="site-title" href="/">Yuxu Chen</a>
+      <p class="site-description">Domain Theory and AI for Mathematics</p>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a class="active" href="/domain-theory/" data-latest-section="domain-theory" aria-current="page">Domain Theory</a>
+      <a href="/ai4math/" data-latest-section="ai4math">AI4MATH</a>
+      <a href="/notes/" data-latest-section="notes">Notes</a>
+    </nav>
+
+    <main id="content" class="content article-layout">
+      <article class="topic-article">
+        <header class="article-header">
+          <p class="article-kicker"><time datetime="2026-12-12">December 12, 2026</time> · Domain Theory</p>
+          <h1>The Amadio–Curien problem and the third stable endomorphism space</h1>
+          <p class="article-meta">Stable bifinites · Stable function spaces · Cartesian closed categories</p>
+        </header>
+
+        <p class="article-lead">How much can we learn about a domain by repeatedly forming its space of stable self-maps? The Amadio–Curien question asks which countably based domains can belong to a full cartesian closed category with stable maps. The answer comes from a test on a single domain: its third stable endomorphism space is &omega;-algebraic exactly when the domain is a countably based stable bifinite.</p>
+
+        <h2>From maximal to largest</h2>
+        <p>Amadio raised the question in 1991, and Amadio and Curien restated it in <a href="https://doi.org/10.1017/CBO9780511983504.014"><em>Domains and Lambda-Calculi</em>, §12.4</a>, after Exercise 12.4.11. The category of countably based stable bifinites was already known to be cartesian closed. The question was whether it contains <em>every</em> full cartesian closed subcategory of the &omega;-algebraic meet-cpos with stable maps.</p>
+        <p><a href="https://doi.org/10.1016/j.tcs.2017.01.024">Xi, He and Yang</a> and <a href="https://doi.org/10.1016/j.ic.2018.04.003">Xi, Yang and Kou</a> proved maximality using tests involving finite nondistributive orders, such as the five-element diamond. Maximality rules out a proper extension of the known category; it does not rule out an incomparable category. The present proof builds its test from the domain being studied and does not assume that a chosen finite test object is available.</p>
+
+        <h2>The third stable endomorphism space</h2>
+        <p>Start with a pointed meet-cpo <em>D</em>. Put <em>D</em><sub>0</sub> = <em>D</em> and form <em>D</em><sub><em>n</em>+1</sub> from the Scott-continuous self-maps of <em>D</em><sub><em>n</em></sub> that preserve meets of compatible inputs. The function space is ordered by Berry’s stable order, not just by pointwise comparison. An &omega;-algebraic domain is algebraic with countably many compact elements. Stable bifiniteness amounts to approximating the identity, in the stable order, by directed finite-image stable projections.</p>
+        <div class="article-result">
+          <strong>Theorem 1.1.</strong> For any pointed meet-cpo <em>D</em>, <em>D</em> is a countably based stable bifinite if and only if <em>D</em><sub>3</sub> is &omega;-algebraic.
+        </div>
+        <p>The forward implication uses the classical closure under stable function spaces. For the converse, the issue is whether a finite set of compact elements can have an infinite closure under taking elements below them and adding minimal upper bounds of finite subsets. Even when every individual step produces a finite set, the process may fail to stop. The proof extracts a finite test from such an infinite closure.</p>
+        <p>If <em>D</em> has no finite cofinal subset, incompatible arguments provide the inputs needed to build the test. If it has a finite cofinal subset, the proof works above a chosen compact element and obtains a test there. Either way, an infinite closure would let the compact elements of <em>D</em><sub>3</sub> encode all subsets of the natural numbers, contradicting &omega;-algebraicity.</p>
+
+        <h2>The categorical consequence</h2>
+        <p>Theorem 1.2 identifies the exponentials in a full cartesian closed subcategory with the corresponding stable function spaces. Thus the three iterates of any of its objects must still be &omega;-algebraic, and Theorem 1.1 puts the original object in the class of countably based stable bifinites. This proves that the category is <em>largest</em>. The categorical result holds for both conventions on stable maps: preservation of compatible binary meets and the least-input definition.</p>
+
+        <h2>Why one iteration is not enough</h2>
+        <p>Theorem 1.3 gives a countable bounded-complete meet-cpo of height two, with all elements compact and every principal ideal finite. It is built from points and lines, with each line joining two consecutive points and one of two fixed anchors. Taking a minimal upper bound and then moving down to the next point propagates along the whole sequence, so a finite starting set has infinite closure. Nevertheless <em>D</em><sub>1</sub> is &omega;-algebraic. The second space <em>D</em><sub>2</sub> already has at least continuum many compact elements, under either convention. These results do not decide whether two iterations suffice in general.</p>
+
+        <h2>Lean companion</h2>
+        <p>The Lean project checks the three main statements: <code>third_iff</code> for the third iterate, <code>amadio_curien_mathlib</code> for the largest full cartesian closed subcategory, and <code>OneStep.one_step</code> for the counterexample. The categorical proof uses the third-iterate criterion. The source file has been rebuilt with Lean 4.30.0-rc2 and its proof replayed in a fresh kernel; the only logical axioms are <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The project checks the main results of the revised manuscript; it is not a line-by-line formalization of the revised exposition. Independent mathematical review remains pending.</p>
+
+        <h2>Downloads</h2>
+        <div class="download-grid">
+          <section class="download-card">
+            <h3>Paper</h3>
+            <p>The revised three-iterate manuscript, with the full proof and the one-iterate counterexample.</p>
+            <a class="download-link" href="/downloads/amadio-curien-three-iterates/amadio-curien-three-iterate.pdf" download>Download PDF</a>
+            <p class="download-meta">PDF · 29 pages · SHA-256: <code>208a4de30fb587db89653cfaeb96b0379470c5565fb066a4294365d543789ef9</code></p>
+          </section>
+          <section class="download-card">
+            <h3>Lean project</h3>
+            <p>Independent source project with pinned dependencies. Open <code>index.html</code> after extraction to read the code offline, or run <code>lake build</code> in <code>lean/</code>.</p>
+            <a class="download-link" href="/downloads/amadio-curien-three-iterates/amadio-curien-three-iterate-lean.zip" download>Download Lean ZIP</a>
+            <p class="download-meta">Lean 4 source · 347 KiB · SHA-256: <code>fc25e12f0eea0d4b5ca13f4f0fb78e6698a63ab920f6424757de9f07abefcea2</code></p>
+          </section>
+        </div>
+
+        <p class="ai-disclosure">This article was generated by AI.</p>
+      </article>
+
+      <aside class="topic-sidebar" aria-label="Domain Theory article navigation">
+        <div class="topic-sidebar-inner">
+          <h2>Domain Theory</h2>
+          <p>Monthly notes on domain theory, ordered topology, and semantics.</p>
+          <h3>Articles</h3>
+          <nav class="article-nav" data-article-section="domain-theory" aria-label="Domain Theory articles">
+            <a class="active" href="/domain-theory/amadio-curien-three-iterates/" aria-current="page"><time datetime="2026-12">December 2026</time><span>The Amadio–Curien problem</span></a>
+          </nav>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span data-current-year>2026</span> Yuxu Chen</p>
+    </footer>
+  </div>
+  <script src="/js/academic.js" defer></script>
+</body>
+</html>

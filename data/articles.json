@@ -3,6 +3,18 @@
   "sections": {
     "domain-theory": [
       {
+        "path": "/domain-theory/amadio-curien-three-iterates/",
+        "published": "2026-12-12",
+        "label": "The Amadio–Curien problem",
+        "title": "The Amadio–Curien problem and the third stable endomorphism space"
+      },
+      {
+        "path": "/domain-theory/probabilistic-pcf-full-scott-model/",
+        "published": "2026-12-06",
+        "label": "Probabilistic PCF in the Full Scott Model",
+        "title": "Probabilistic PCF in the Full Scott Model"
+      },
+      {
         "path": "/domain-theory/finite-valuation-approximable-domains/",
         "published": "2026-08-08",
         "label": "Finite-valuation approximable domains",
