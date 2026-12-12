@@ -3,6 +3,12 @@
   "sections": {
     "domain-theory": [
       {
+        "path": "/domain-theory/tribute-2026/",
+        "published": "2026-12-13",
+        "label": "A Tribute to Domain Theory in 2026",
+        "title": "A Tribute to Domain Theory in 2026"
+      },
+      {
         "path": "/domain-theory/amadio-curien-three-iterates/",
         "published": "2026-12-12",
         "label": "The Amadio–Curien problem",
