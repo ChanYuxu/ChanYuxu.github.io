@@ -24,6 +24,14 @@
     .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #092832; }
     .film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 8px; color: #606060; font-size: 13px; }
     .film time { font-variant-numeric: tabular-nums; }
+    .film-actions, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .paper-list { margin: 0; padding-left: 1.6em; }
+    .paper-list li { margin-bottom: 16px; }
+    .paper-list li::marker { color: #606060; }
+    .paper-list time { margin-right: 10px; color: #606060; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .paper-links { margin-top: 3px; font-size: 14px; }
+    .film, .paper-heading { scroll-margin-top: 18px; }
+    .paper-heading a { display: inline-block; margin-left: 12px; font-size: 13px; font-weight: 400; }
   </style>
 </head>
 <body>
@@ -68,27 +76,150 @@
 
         <p>以此片，纪念数学英雄时代的落幕和新纪元的开启。</p>
 
-        <figure class="film">
+        <figure class="film" id="seven-film">
           <video controls playsinline preload="none" width="1344" height="756" poster="seven-problems.jpg?v=8" aria-labelledby="seven-problems">
             <source src="seven-problems.mp4?v=8" type="video/mp4">
             <a href="seven-problems.mp4?v=8">Domain Theory 的七个问题</a>
           </video>
           <figcaption><span><span id="seven-problems">Domain Theory 的七个问题</span> · <time datetime="PT6M55S">06:55</time></span>
-            <a href="seven-problems.mp4?v=8" target="_blank" rel="noopener" aria-label="单独播放：Domain Theory 的七个问题">单独播放 ↗</a>
+            <span class="film-actions">
+              <a href="#seven-references" aria-label="七个问题 · 相关论文">相关论文 ↓</a>
+              <a href="seven-problems.mp4?v=8" target="_blank" rel="noopener" aria-label="单独播放：Domain Theory 的七个问题">单独播放 ↗</a>
+            </span>
           </figcaption>
         </figure>
 
         <p>除了我们组参与解决的这七个问题，Domain Theory 还有哪些值得关注的进展？我请 AI 梳理了相关工作，从中选出九项，做成了第二部短片。</p>
 
-        <figure class="film">
+        <figure class="film" id="nine-film">
           <video controls playsinline preload="none" width="1344" height="756" poster="nine-advances.jpg" aria-labelledby="nine-advances">
             <source src="nine-advances.mp4" type="video/mp4">
             <a href="nine-advances.mp4">Domain Theory 的九项进展</a>
           </video>
           <figcaption><span><span id="nine-advances">Domain Theory 的九项进展</span> · <time datetime="PT7M21S">07:21</time></span>
-            <a href="nine-advances.mp4" target="_blank" rel="noopener" aria-label="单独播放：Domain Theory 的九项进展">单独播放 ↗</a>
+            <span class="film-actions">
+              <a href="#nine-references" aria-label="九项进展 · 相关论文">相关论文 ↓</a>
+              <a href="nine-advances.mp4" target="_blank" rel="noopener" aria-label="单独播放：Domain Theory 的九项进展">单独播放 ↗</a>
+            </span>
           </figcaption>
         </figure>
+
+        <h2 class="paper-heading" id="seven-references">七个问题 · 相关论文<a href="#seven-film">返回视频 ↑</a></h2>
+        <ol class="paper-list">
+          <li>
+            <time datetime="PT0M7S">00:07</time>每个 FS-domain 都是 RB-domain 吗？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.00568" target="_blank" rel="noopener">圆盘构造 · arXiv:2607.00568</a>
+              <a href="https://arxiv.org/abs/2607.02251" target="_blank" rel="noopener">锥构造 · arXiv:2607.02251</a>
+              <a href="https://chanyuxu.github.io/domain-theory/fs-domains-are-not-always-rb-domains/" target="_blank" rel="noopener">问题介绍</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M1S">01:01</time>给定非空 dcpo P，概率幂域 V₁(P) 何时是 RB-domain？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.02231" target="_blank" rel="noopener">有限偏序集 · arXiv:2607.02231</a>
+              <a href="https://arxiv.org/abs/2607.04076" target="_blank" rel="noopener">一般 dcpo · arXiv:2607.04076</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M58S">01:58</time>Jung–Tix 问题：是否存在一个笛卡尔闭的 domain 范畴，对概率幂域和次概率幂域都封闭？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.03073" target="_blank" rel="noopener">ωFVA · arXiv:2608.03073</a>
+              <a href="https://arxiv.org/abs/2610.25051" target="_blank" rel="noopener">有底的 FS-domain · arXiv:2610.25051</a>
+              <a href="https://chanyuxu.github.io/domain-theory/finite-valuation-approximable-domains/" target="_blank" rel="noopener">ωFVA 介绍</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT2M52S">02:52</time>若一个 dcpo 的 Scott 空间核紧，它一定局部紧吗？若再假设该 dcpo 是 meet-continuous 的，它的 Scott 空间一定是 sober 的吗？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2610.22033" target="_blank" rel="noopener">arXiv:2610.22033</a>
+              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/core-compact-non-sober-dcpo/" target="_blank" rel="noopener">补充材料与 Lean 代码</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT3M42S">03:42</time>Jones–Plotkin 问题：在两个 dcpo 的积上，对 Scott 连续函数按两个连续概率赋值积分，交换积分次序会改变结果吗？
+            <span class="paper-links">
+              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/zfc-fubini-counterexamples/" target="_blank" rel="noopener">两个 ZFC 反例 · 论文原文</a>
+              <a href="https://github.com/ChanYuxu/Fubini-Valuations-Lean" target="_blank" rel="noopener">GitHub · Lean 代码</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M36S">04:36</time>Lawson–Mislove 问题（Problem 528 的谱空间部分）：分配连续格 L 的谱上，hull–kernel 拓扑何时等于包含序的 Scott 拓扑？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2611.14412" target="_blank" rel="noopener">arXiv:2611.14412</a>
+              <a href="https://chanyuxu.github.io/ai4math/weak-hypercontinuity-and-scott-spectra/" target="_blank" rel="noopener">弱超连续性与 Scott 谱</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT5M27S">05:27</time>Amadio–Curien 问题：在以 ω-代数 meet-cpo 为对象、稳定映射为态射的范畴中，SB 是最大的笛卡尔闭满子范畴吗？
+            <span class="paper-links">
+              <a href="https://chanyuxu.github.io/domain-theory/amadio-curien-three-iterates/" target="_blank" rel="noopener">论文与介绍</a>
+              <a href="https://github.com/ChanYuxu/Amadio-Curien-Lean" target="_blank" rel="noopener">GitHub · Lean 代码</a>
+            </span>
+          </li>
+        </ol>
+
+        <h2 class="paper-heading" id="nine-references">九项进展 · 相关论文<a href="#nine-film">返回视频 ↑</a></h2>
+        <ol class="paper-list">
+          <li>
+            <time datetime="PT0M7S">00:07</time>如何用 retract 判断一个有顶元和底元的代数 domain 是否 coherent？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.05833" target="_blank" rel="noopener">arXiv:2607.05833</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT0M53S">00:53</time>赋予余可数拓扑的实数空间能否表示为某个有界完备 dcpo 的极大元空间？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.03124" target="_blank" rel="noopener">arXiv:2608.03124</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M40S">01:40</time>徐小泉的问题：若一个拟连续 domain 不是拟代数的，[0,1] 一定是它的 Scott 连续 retract 吗？它是否至少包含一个与 [0,1] 同构的子 dcpo？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2609.20284" target="_blank" rel="noopener">二叉树构造 · arXiv:2609.20284</a>
+              <a href="https://chanyuxu.github.io/ai4math/unit-interval-retracts/" target="_blank" rel="noopener">区间构造与 Lean 代码</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT2M27S">02:27</time>对第二可数的 T₃ 空间 X，正则开集代数 RO(X) 的 Scott 空间何时是 sober 的？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.11598" target="_blank" rel="noopener">arXiv:2608.11598</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT3M15S">03:15</time>哪些 dcpo 可以由其 Scott 闭集格唯一确定（在同构意义下）？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2609.40191" target="_blank" rel="noopener">arXiv:2609.40191</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M0S">04:00</time>对可数的 meet-continuous dcpo，积上的 Scott 拓扑何时等于各因子 Scott 拓扑的积？这与 sobriety 有何关系？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2610.02642" target="_blank" rel="noopener">反例 · arXiv:2610.02642</a>
+              <a href="https://arxiv.org/abs/2609.21274" target="_blank" rel="noopener">问题背景 · arXiv:2609.21274</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M48S">04:48</time>每个代数 domain 的 Scott 空间都是 co-sober 的吗？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2611.40321" target="_blank" rel="noopener">arXiv:2611.40321</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT5M36S">05:36</time>若一个 dcpo 的 Scott 空间局部紧，它是否一定是 sober 的？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2612.04077" target="_blank" rel="noopener">反例 · arXiv:2612.04077</a>
+              <a href="https://arxiv.org/abs/2611.25901" target="_blank" rel="noopener">加上 meet-continuity 的情形 · arXiv:2611.25901</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT6M22S">06:22</time>对于概率 PCF，完整 Scott 模型在哪些类型上满足等式完全抽象？哪些类型上满足序完全抽象？
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2612.09764" target="_blank" rel="noopener">arXiv:2612.09764</a>
+              <a href="https://chanyuxu.github.io/domain-theory/probabilistic-pcf-full-scott-model/" target="_blank" rel="noopener">论文介绍与 Lean 代码</a>
+            </span>
+          </li>
+        </ol>
 
         <p class="ai-disclosure" lang="en">The English translation of this article was generated by AI.</p>
       </article>

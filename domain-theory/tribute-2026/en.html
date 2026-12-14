@@ -24,6 +24,14 @@
     .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #092832; }
     .film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 8px; color: #606060; font-size: 13px; }
     .film time { font-variant-numeric: tabular-nums; }
+    .film-actions, .paper-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .paper-list { margin: 0; padding-left: 1.6em; }
+    .paper-list li { margin-bottom: 16px; }
+    .paper-list li::marker { color: #606060; }
+    .paper-list time { margin-right: 10px; color: #606060; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .paper-links { margin-top: 3px; font-size: 14px; }
+    .film, .paper-heading { scroll-margin-top: 18px; }
+    .paper-heading a { display: inline-block; margin-left: 12px; font-size: 13px; font-weight: 400; }
   </style>
 </head>
 <body>
@@ -68,27 +76,150 @@
 
         <p>I made this film to mark the close of the heroic age of mathematics and the dawn of a new era.</p>
 
-        <figure class="film">
+        <figure class="film" id="seven-film">
           <video controls playsinline preload="none" width="1344" height="756" poster="seven-problems.jpg?v=8" aria-labelledby="seven-problems">
             <source src="seven-problems.mp4?v=8" type="video/mp4">
             <a href="seven-problems.mp4?v=8">Seven Problems in Domain Theory</a>
           </video>
           <figcaption><span><span id="seven-problems">Seven Problems in Domain Theory</span> · <time datetime="PT6M55S">06:55</time></span>
-            <a href="seven-problems.mp4?v=8" target="_blank" rel="noopener" aria-label="Open video: Seven Problems in Domain Theory">Open video ↗</a>
+            <span class="film-actions">
+              <a href="#seven-references" aria-label="Seven problems · Papers and code">Papers and code ↓</a>
+              <a href="seven-problems.mp4?v=8" target="_blank" rel="noopener" aria-label="Open video: Seven Problems in Domain Theory">Open video ↗</a>
+            </span>
           </figcaption>
         </figure>
 
         <p>Beyond the seven problems our group helped solve, what else has been happening in domain theory? I asked AI to survey the field and select nine other important advances. I put them together in this second film.</p>
 
-        <figure class="film">
+        <figure class="film" id="nine-film">
           <video controls playsinline preload="none" width="1344" height="756" poster="nine-advances.jpg" aria-labelledby="nine-advances">
             <source src="nine-advances.mp4" type="video/mp4">
             <a href="nine-advances.mp4">Nine Advances in Domain Theory</a>
           </video>
           <figcaption><span><span id="nine-advances">Nine Advances in Domain Theory</span> · <time datetime="PT7M21S">07:21</time></span>
-            <a href="nine-advances.mp4" target="_blank" rel="noopener" aria-label="Open video: Nine Advances in Domain Theory">Open video ↗</a>
+            <span class="film-actions">
+              <a href="#nine-references" aria-label="Nine advances · Papers and code">Papers and code ↓</a>
+              <a href="nine-advances.mp4" target="_blank" rel="noopener" aria-label="Open video: Nine Advances in Domain Theory">Open video ↗</a>
+            </span>
           </figcaption>
         </figure>
+
+        <h2 class="paper-heading" id="seven-references">Seven problems · Papers and code<a href="#seven-film">Back to video ↑</a></h2>
+        <ol class="paper-list">
+          <li>
+            <time datetime="PT0M7S">00:07</time>Is every FS-domain an RB-domain?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.00568" target="_blank" rel="noopener">Closed disks · arXiv:2607.00568</a>
+              <a href="https://arxiv.org/abs/2607.02251" target="_blank" rel="noopener">Cone domains · arXiv:2607.02251</a>
+              <a href="https://chanyuxu.github.io/domain-theory/fs-domains-are-not-always-rb-domains/" target="_blank" rel="noopener">Background</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M1S">01:01</time>For a nonempty dcpo P, when is the probability powerdomain V₁(P) an RB-domain?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.02231" target="_blank" rel="noopener">Finite posets · arXiv:2607.02231</a>
+              <a href="https://arxiv.org/abs/2607.04076" target="_blank" rel="noopener">General dcpos · arXiv:2607.04076</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M58S">01:58</time>Jung–Tix: Is there a Cartesian closed category of domains closed under both probability and subprobability powerdomains?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.03073" target="_blank" rel="noopener">ωFVA · arXiv:2608.03073</a>
+              <a href="https://arxiv.org/abs/2610.25051" target="_blank" rel="noopener">Pointed FS-domains · arXiv:2610.25051</a>
+              <a href="https://chanyuxu.github.io/domain-theory/finite-valuation-approximable-domains/" target="_blank" rel="noopener">About ωFVA</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT2M52S">02:52</time>If the Scott space of a dcpo is core-compact, must it be locally compact? Does meet-continuity also guarantee sobriety in this case?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2610.22033" target="_blank" rel="noopener">arXiv:2610.22033</a>
+              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/core-compact-non-sober-dcpo/" target="_blank" rel="noopener">Supplement and Lean code</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT3M42S">03:42</time>Jones–Plotkin: For a Scott-continuous function on a product of dcpos, can reversing the order of integration against two continuous probability valuations change the result?
+            <span class="paper-links">
+              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/zfc-fubini-counterexamples/" target="_blank" rel="noopener">Two ZFC counterexamples · Papers</a>
+              <a href="https://github.com/ChanYuxu/Fubini-Valuations-Lean" target="_blank" rel="noopener">GitHub · Lean code</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M36S">04:36</time>Lawson–Mislove (the spectrum part of Problem 528): When does the hull–kernel topology on the spectrum of a distributive continuous lattice L coincide with the Scott topology of the inclusion order?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2611.14412" target="_blank" rel="noopener">arXiv:2611.14412</a>
+              <a href="https://chanyuxu.github.io/ai4math/weak-hypercontinuity-and-scott-spectra/" target="_blank" rel="noopener">Weak hypercontinuity and Scott spectra</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT5M27S">05:27</time>Amadio–Curien: Is SB the largest Cartesian closed full subcategory of ω-algebraic meet-cpos and stable maps?
+            <span class="paper-links">
+              <a href="https://chanyuxu.github.io/domain-theory/amadio-curien-three-iterates/" target="_blank" rel="noopener">Paper and overview</a>
+              <a href="https://github.com/ChanYuxu/Amadio-Curien-Lean" target="_blank" rel="noopener">GitHub · Lean code</a>
+            </span>
+          </li>
+        </ol>
+
+        <h2 class="paper-heading" id="nine-references">Nine advances · Papers and code<a href="#nine-film">Back to video ↑</a></h2>
+        <ol class="paper-list">
+          <li>
+            <time datetime="PT0M7S">00:07</time>Which retracts characterize failure of coherence in an algebraic domain with a top and a bottom?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2607.05833" target="_blank" rel="noopener">arXiv:2607.05833</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT0M53S">00:53</time>Can the real line with the cocountable topology be realized as the maximal point space of a bounded-complete dcpo?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.03124" target="_blank" rel="noopener">arXiv:2608.03124</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT1M40S">01:40</time>Xiaoquan Xu’s questions: If a quasicontinuous domain is not quasialgebraic, must [0,1] be a Scott-continuous retract? Must there at least be a sub-dcpo isomorphic to [0,1]?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2609.20284" target="_blank" rel="noopener">Binary tree · arXiv:2609.20284</a>
+              <a href="https://chanyuxu.github.io/ai4math/unit-interval-retracts/" target="_blank" rel="noopener">Interval construction and Lean code</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT2M27S">02:27</time>For a second-countable T₃ space X, when is the Scott space of the regular open algebra RO(X) sober?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2608.11598" target="_blank" rel="noopener">arXiv:2608.11598</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT3M15S">03:15</time>Which dcpos are determined up to isomorphism by their lattices of Scott-closed sets?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2609.40191" target="_blank" rel="noopener">arXiv:2609.40191</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M0S">04:00</time>For countable meet-continuous dcpos, when does the Scott topology on a product equal the product of the Scott topologies? How is this related to sobriety?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2610.02642" target="_blank" rel="noopener">Counterexamples · arXiv:2610.02642</a>
+              <a href="https://arxiv.org/abs/2609.21274" target="_blank" rel="noopener">Background · arXiv:2609.21274</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT4M48S">04:48</time>Is the Scott space of every algebraic domain co-sober?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2611.40321" target="_blank" rel="noopener">arXiv:2611.40321</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT5M36S">05:36</time>Must a locally compact Scott space of a dcpo be sober?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2612.04077" target="_blank" rel="noopener">Counterexample · arXiv:2612.04077</a>
+              <a href="https://arxiv.org/abs/2611.25901" target="_blank" rel="noopener">With meet-continuity · arXiv:2611.25901</a>
+            </span>
+          </li>
+          <li>
+            <time datetime="PT6M22S">06:22</time>At which types is the full Scott model of probabilistic PCF fully abstract for equality? What about order?
+            <span class="paper-links">
+              <a href="https://arxiv.org/abs/2612.09764" target="_blank" rel="noopener">arXiv:2612.09764</a>
+              <a href="https://chanyuxu.github.io/domain-theory/probabilistic-pcf-full-scott-model/" target="_blank" rel="noopener">Overview and Lean code</a>
+            </span>
+          </li>
+        </ol>
 
         <p class="ai-disclosure" lang="en">The English translation of this article was generated by AI.</p>
       </article>
