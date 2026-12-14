@@ -13,7 +13,8 @@ document.querySelectorAll('.publication-section').forEach((section) => {
 
 const normalizeArticlePath = (value) => {
   const withoutQuery = value.split(/[?#]/, 1)[0];
-  return withoutQuery.endsWith('/') ? withoutQuery : `${withoutQuery}/`;
+  const directory = withoutQuery.replace(/\/index\.html$/, '/');
+  return directory.endsWith('/') ? directory : `${directory}/`;
 };
 
 const formatArticleMonth = (published) => {
@@ -29,14 +30,29 @@ const renderArticleNavigation = (navigation, articles) => {
   const currentPath = normalizeArticlePath(navigation.dataset.articlePath || window.location.pathname);
   const fragment = document.createDocumentFragment();
 
+  const hasProblems = articles.some((article) => article.solved);
+  let previousGroup;
   articles.forEach((article) => {
+    const group = article.group || (hasProblems && !article.pinned
+      ? (article.solved ? 'Seven problems' : 'Other articles')
+      : '');
+    if (group && previousGroup !== group) {
+      const heading = document.createElement('h3');
+      heading.textContent = group;
+      fragment.append(heading);
+    }
+    previousGroup = group;
     const link = document.createElement('a');
     const time = document.createElement('time');
     const label = document.createElement('span');
 
     link.href = article.path;
-    time.dateTime = article.published.slice(0, 7);
-    time.textContent = formatArticleMonth(article.published);
+    time.dateTime = article.solved || article.published.slice(0, 7);
+    time.textContent = article.solved
+      ? 'Solved ' + new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+        }).format(new Date(article.solved))
+      : formatArticleMonth(article.published);
     label.textContent = article.label;
 
     if (normalizeArticlePath(article.path) === currentPath) {

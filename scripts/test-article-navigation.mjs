@@ -135,13 +135,31 @@ assert.equal(
   aiLanding.location.replacedWith,
   latestAi4MathPath,
 );
-assert.equal(aiLanding.articleNavigation.children.length, articleIndex.sections.ai4math.length);
-assert.equal(
-  aiLanding.articleNavigation.children[0].href,
-  latestAi4MathPath,
-);
+assert.equal(latestAi4MathPath, "/ai4math/formalizing-domain-theory-in-the-age-of-ai/");
+assert.equal(aiLanding.sectionLinks[1].href, latestAi4MathPath);
 assert.equal(aiLanding.fallback.href, latestAi4MathPath);
 assert.equal(aiLanding.warnings.length, 0);
+
+const aiPosts = articleIndex.sections.ai4math;
+const aiGroups = ["Lean4 (LLM+LEAN)", "Papers"];
+assert.equal(aiPosts[0].pinned, true);
+const aiEntries = [latestAi4MathPath];
+for (const group of aiGroups) {
+  const posts = aiPosts.filter((post) => post.group === group);
+  assert.ok(posts.length > 0);
+  posts.sort((a, b) => b.published.localeCompare(a.published) || a.path.localeCompare(b.path));
+  aiEntries.push(group, ...posts.map((post) => post.path));
+}
+assert.equal(aiEntries.length, aiPosts.length + aiGroups.length);
+for (const post of aiPosts) {
+  const page = await executeNavigation({ pathname: post.path + "index.html" });
+  assert.equal(page.location.replacedWith, null);
+  assert.equal(page.sectionLinks[1].href, latestAi4MathPath);
+  const items = page.articleNavigation.children;
+  assert.deepEqual(items.map((item) => item.tagName === "h3" ? item.textContent : item.href), aiEntries);
+  assert.deepEqual(items.filter((item) => item.attributes["aria-current"] === "page").map((item) => item.href), [post.path]);
+  assert.equal(page.warnings.length, 0);
+}
 
 const domainLanding = await executeNavigation({
   landingSection: "domain-theory",
@@ -152,6 +170,27 @@ assert.equal(
   latestDomainTheoryPath,
 );
 assert.equal(domainLanding.warnings.length, 0);
+
+const domainPosts = articleIndex.sections["domain-theory"];
+const solved = domainPosts.filter((post) => post.solved);
+assert.equal(latestDomainTheoryPath, "/domain-theory/tribute-2026/");
+assert.equal(domainPosts[0].pinned, true);
+assert.equal(solved.length, 7);
+assert.deepEqual(domainPosts.slice(1, 8), [...solved].sort((a, b) => b.solved.localeCompare(a.solved)));
+assert(!articleIndex.sections.ai4math.some(({ path }) => path.includes("weak-hypercontinuity-and-scott-spectra")));
+for (const post of domainPosts) {
+  const page = await executeNavigation({
+    articleSection: "domain-theory",
+    pathname: post.path + "index.html",
+  });
+  const links = page.articleNavigation.children.filter((node) => node.tagName === "a");
+  assert.deepEqual(links.map((link) => link.href), domainPosts.map(({ path }) => path));
+  assert.deepEqual(links.filter((link) => link.attributes["aria-current"]).map((link) => link.href), [post.path]);
+  assert.equal(page.warnings.length, 0);
+  for (const [idx, record] of domainPosts.entries()) {
+    if (record.solved) assert.equal(links[idx].children[0].dateTime, record.solved);
+  }
+}
 
 const notesLanding = await executeNavigation({
   articleSection: "notes",
@@ -166,17 +205,6 @@ assert.equal(notesLanding.articleNavigation.children.length, articleIndex.sectio
 assert.equal(notesLanding.sectionLinks[2].href, latestNotesPath);
 assert.equal(notesLanding.fallback.href, latestNotesPath);
 assert.equal(notesLanding.warnings.length, 0);
-
-const aiArticle = await executeNavigation({
-  pathname: latestAi4MathPath,
-});
-assert.equal(aiArticle.location.replacedWith, null);
-assert.equal(aiArticle.articleNavigation.children.length, articleIndex.sections.ai4math.length);
-assert.equal(
-  aiArticle.articleNavigation.children[0].attributes["aria-current"],
-  "page",
-);
-assert.equal(aiArticle.warnings.length, 0);
 
 const notesArticle = await executeNavigation({
   articleSection: "notes",

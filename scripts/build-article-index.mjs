@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, "..");
+const aiGroups = ["Lean4 (LLM+LEAN)", "Papers"];
 
 const sections = [
   { id: "domain-theory", directory: "domain-theory", landing: "domain-theory/index.html" },
@@ -75,7 +76,23 @@ async function readSection(section) {
       throw error;
     }
 
+    // A moved article has only a canonical link and a refresh at its old URL.
+    if (metaContent(html, "http-equiv", "refresh") && !html.includes("<article")) {
+      continue;
+    }
     const published = metaContent(html, "property", "article:published_time");
+    const solved = metaContent(html, "name", "problem-solved");
+    const pinned = metaContent(html, "name", "section-pinned") === "true";
+    const group = section.id === "ai4math" && !pinned
+      ? metaContent(html, "name", "section-group") ?? "Papers"
+      : null;
+    if (group && !aiGroups.includes(group)) {
+      throw new Error(`Unknown AI4MATH section-group in ${articleFile}: ${group}`);
+    }
+    if (solved && (!/^\d{4}-\d{2}-\d{2}$/.test(solved)
+      || !Number.isFinite(Date.parse(solved)) || new Date(solved).toISOString().slice(0, 10) !== solved)) {
+      throw new Error(`Invalid problem-solved date in ${articleFile}`);
+    }
     const label = metaContent(html, "name", "section-label");
     const headingMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
     const title = headingMatch ? stripTags(headingMatch[1]) : null;
@@ -93,13 +110,21 @@ async function readSection(section) {
     articles.push({
       path: `/${section.directory}/${entry.name}/`,
       published,
+      ...(pinned ? { pinned } : {}),
+      ...(group ? { group } : {}),
+      ...(solved ? { solved } : {}),
       label,
       title,
     });
   }
 
   articles.sort((left, right) => {
-    const byDate = right.published.localeCompare(left.published);
+    // The pinned overview opens the section. Sort by date within each group.
+    const rank = (item) => item.pinned ? 2 : item.solved ? 1 : 0;
+    const byGroup = rank(right) - rank(left);
+    if (byGroup) return byGroup;
+    if (left.group !== right.group) return aiGroups.indexOf(left.group) - aiGroups.indexOf(right.group);
+    const byDate = (right.solved || right.published).localeCompare(left.solved || left.published);
     return byDate || left.path.localeCompare(right.path);
   });
 

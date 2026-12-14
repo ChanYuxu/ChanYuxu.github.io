@@ -7,13 +7,14 @@
   <meta name="description" content="Nine years after AlphaGo, I found myself looking back on seven problems in domain theory. Two short films tell the story of a remarkable year.">
   <meta name="author" content="Yuxu Chen">
   <meta name="section-label" content="A Tribute to Domain Theory in 2026">
+  <meta name="section-pinned" content="true">
   <meta property="article:published_time" content="2026-12-13">
   <link rel="canonical" href="https://chanyuxu.github.io/domain-theory/tribute-2026/en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://chanyuxu.github.io/domain-theory/tribute-2026/">
   <link rel="alternate" hreflang="en" href="https://chanyuxu.github.io/domain-theory/tribute-2026/en.html">
   <link rel="alternate" hreflang="x-default" href="https://chanyuxu.github.io/domain-theory/tribute-2026/">
   <link rel="icon" href="/img/favicon.ico">
-  <link rel="stylesheet" href="/css/academic.css?v=20261123-button-spacing">
+  <link rel="stylesheet" href="/css/academic.css?v=20261214-series">
   <title>A Tribute to Domain Theory in 2026 | Domain Theory | Yuxu Chen</title>
   <style>
     .article-language-switch { display: flex; gap: 8px; margin: 18px 0 0; }
@@ -30,7 +31,7 @@
     .paper-list li::marker { color: #606060; }
     .paper-list time { margin-right: 10px; color: #606060; font-size: 13px; font-variant-numeric: tabular-nums; }
     .paper-links { margin-top: 3px; font-size: 14px; }
-    .film, .paper-heading { scroll-margin-top: 18px; }
+    .film, .paper-heading, .paper-list li[id] { scroll-margin-top: 18px; }
     .paper-heading a { display: inline-block; margin-left: 12px; font-size: 13px; font-weight: 400; }
   </style>
 </head>
@@ -106,54 +107,55 @@
 
         <h2 class="paper-heading" id="seven-references">Seven problems · Papers and code<a href="#seven-film">Back to video ↑</a></h2>
         <ol class="paper-list">
-          <li>
+          <li id="problem-1">
             <time datetime="PT0M7S">00:07</time>Is every FS-domain an RB-domain?
             <span class="paper-links">
+              <a href="/domain-theory/fs-domains-are-not-always-rb-domains/">Read the article</a>
               <a href="https://arxiv.org/abs/2607.00568" target="_blank" rel="noopener">Closed disks · arXiv:2607.00568</a>
               <a href="https://arxiv.org/abs/2607.02251" target="_blank" rel="noopener">Cone domains · arXiv:2607.02251</a>
-              <a href="https://chanyuxu.github.io/domain-theory/fs-domains-are-not-always-rb-domains/" target="_blank" rel="noopener">Background</a>
             </span>
           </li>
-          <li>
+          <li id="problem-2">
             <time datetime="PT1M1S">01:01</time>For a nonempty dcpo P, when is the probability powerdomain V₁(P) an RB-domain?
             <span class="paper-links">
+              <a href="/domain-theory/rb-probability-powerdomains/">Read the article</a>
               <a href="https://arxiv.org/abs/2607.02231" target="_blank" rel="noopener">Finite posets · arXiv:2607.02231</a>
               <a href="https://arxiv.org/abs/2607.04076" target="_blank" rel="noopener">General dcpos · arXiv:2607.04076</a>
             </span>
           </li>
-          <li>
+          <li id="problem-3">
             <time datetime="PT1M58S">01:58</time>Jung–Tix: Is there a Cartesian closed category of domains closed under both probability and subprobability powerdomains?
             <span class="paper-links">
+              <a href="/domain-theory/finite-valuation-approximable-domains/">Read the article</a>
               <a href="https://arxiv.org/abs/2608.03073" target="_blank" rel="noopener">ωFVA · arXiv:2608.03073</a>
               <a href="https://arxiv.org/abs/2610.25051" target="_blank" rel="noopener">Pointed FS-domains · arXiv:2610.25051</a>
-              <a href="https://chanyuxu.github.io/domain-theory/finite-valuation-approximable-domains/" target="_blank" rel="noopener">About ωFVA</a>
             </span>
           </li>
-          <li>
+          <li id="problem-4">
             <time datetime="PT2M52S">02:52</time>If the Scott space of a dcpo is core-compact, must it be locally compact? Does meet-continuity also guarantee sobriety in this case?
             <span class="paper-links">
+              <a href="/domain-theory/core-compact-non-sober-dcpo/">Article and downloads</a>
               <a href="https://arxiv.org/abs/2610.22033" target="_blank" rel="noopener">arXiv:2610.22033</a>
-              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/core-compact-non-sober-dcpo/" target="_blank" rel="noopener">Supplement and Lean code</a>
             </span>
           </li>
-          <li>
+          <li id="problem-5">
             <time datetime="PT3M42S">03:42</time>Jones–Plotkin: For a Scott-continuous function on a product of dcpos, can reversing the order of integration against two continuous probability valuations change the result?
             <span class="paper-links">
-              <a href="https://chanyuxu.github.io/Recent-Progress-on--Domain-Theory/papers/zfc-fubini-counterexamples/" target="_blank" rel="noopener">Two ZFC counterexamples · Papers</a>
+              <a href="/domain-theory/zfc-fubini-counterexamples/">Article and downloads</a>
               <a href="https://github.com/ChanYuxu/Fubini-Valuations-Lean" target="_blank" rel="noopener">GitHub · Lean code</a>
             </span>
           </li>
-          <li>
+          <li id="problem-6">
             <time datetime="PT4M36S">04:36</time>Lawson–Mislove (the spectrum part of Problem 528): When does the hull–kernel topology on the spectrum of a distributive continuous lattice L coincide with the Scott topology of the inclusion order?
             <span class="paper-links">
+              <a href="/domain-theory/weak-hypercontinuity-and-scott-spectra/">Read the article</a>
               <a href="https://arxiv.org/abs/2611.14412" target="_blank" rel="noopener">arXiv:2611.14412</a>
-              <a href="https://chanyuxu.github.io/ai4math/weak-hypercontinuity-and-scott-spectra/" target="_blank" rel="noopener">Weak hypercontinuity and Scott spectra</a>
             </span>
           </li>
-          <li>
+          <li id="problem-7">
             <time datetime="PT5M27S">05:27</time>Amadio–Curien: Is SB the largest Cartesian closed full subcategory of ω-algebraic meet-cpos and stable maps?
             <span class="paper-links">
-              <a href="https://chanyuxu.github.io/domain-theory/amadio-curien-three-iterates/" target="_blank" rel="noopener">Paper and overview</a>
+              <a href="/domain-theory/amadio-curien-three-iterates/">Article and downloads</a>
               <a href="https://github.com/ChanYuxu/Amadio-Curien-Lean" target="_blank" rel="noopener">GitHub · Lean code</a>
             </span>
           </li>
@@ -174,7 +176,7 @@
             </span>
           </li>
           <li>
-            <time datetime="PT1M40S">01:40</time>Xiaoquan Xu’s questions: If a quasicontinuous domain is not quasialgebraic, must [0,1] be a Scott-continuous retract? Must there at least be a sub-dcpo isomorphic to [0,1]?
+            <time datetime="PT1M40S">01:40</time>If a quasicontinuous domain is not quasialgebraic, must [0,1] be a Scott-continuous retract? Must there at least be a sub-dcpo isomorphic to [0,1]?
             <span class="paper-links">
               <a href="https://arxiv.org/abs/2609.20284" target="_blank" rel="noopener">Binary tree · arXiv:2609.20284</a>
               <a href="https://chanyuxu.github.io/ai4math/unit-interval-retracts/" target="_blank" rel="noopener">Interval construction and Lean code</a>
@@ -224,17 +226,22 @@
         <p class="ai-disclosure" lang="en">The English translation of this article was generated by AI.</p>
       </article>
 
-      <aside class="topic-sidebar" aria-label="Domain Theory article navigation">
+      <aside class="topic-sidebar problem-series" aria-label="Domain Theory article navigation">
         <div class="topic-sidebar-inner">
           <h2>Domain Theory</h2>
-          <p>Monthly notes on domain theory, ordered topology, and semantics.</p>
-          <h3>Articles</h3>
+          <p lang="en">Monthly notes on domain theory, ordered topology, and semantics.</p>
           <nav class="article-nav" data-article-section="domain-theory" data-article-path="/domain-theory/tribute-2026/" aria-label="Domain Theory articles">
             <a class="active" href="/domain-theory/tribute-2026/" aria-current="page"><time datetime="2026-12">December 2026</time><span>A Tribute to Domain Theory in 2026</span></a>
-            <a href="/domain-theory/amadio-curien-three-iterates/"><time datetime="2026-12">December 2026</time><span>The Amadio–Curien problem</span></a>
+            <h3>Seven problems</h3>
+            <a href="/domain-theory/amadio-curien-three-iterates/"><time datetime="2026-12-12">Solved 12 Dec 2026</time><span>The Amadio–Curien problem</span></a>
+            <a href="/domain-theory/weak-hypercontinuity-and-scott-spectra/"><time datetime="2026-11-10">Solved 10 Nov 2026</time><span>Scott spectra and Problem 528</span></a>
+            <a href="/domain-theory/zfc-fubini-counterexamples/"><time datetime="2026-10-16">Solved 16 Oct 2026</time><span>Fubini for continuous valuations</span></a>
+            <a href="/domain-theory/core-compact-non-sober-dcpo/"><time datetime="2026-10-12">Solved 12 Oct 2026</time><span>A non-sober core-compact dcpo</span></a>
+            <a href="/domain-theory/finite-valuation-approximable-domains/"><time datetime="2026-07-28">Solved 28 Jul 2026</time><span>The Jung–Tix problem</span></a>
+            <a href="/domain-theory/rb-probability-powerdomains/"><time datetime="2026-07-05">Solved 5 Jul 2026</time><span>RB probability powerdomains</span></a>
+            <a href="/domain-theory/fs-domains-are-not-always-rb-domains/"><time datetime="2026-06-26">Solved 26 Jun 2026</time><span>FS-domains vs. RB-domains</span></a>
+            <h3>Other articles</h3>
             <a href="/domain-theory/probabilistic-pcf-full-scott-model/"><time datetime="2026-12">December 2026</time><span>Probabilistic PCF in the Full Scott Model</span></a>
-            <a href="/domain-theory/finite-valuation-approximable-domains/"><time datetime="2026-08">August 2026</time><span>Finite-valuation approximable domains</span></a>
-            <a href="/domain-theory/fs-domains-are-not-always-rb-domains/"><time datetime="2026-07">July 2026</time><span>FS-domains are not always RB-domains</span></a>
           </nav>
         </div>
       </aside>
@@ -244,6 +251,6 @@
       <p>© <span data-current-year>2026</span> Yuxu Chen</p>
     </footer>
   </div>
-  <script src="/js/academic.js" defer></script>
+  <script src="/js/academic.js?v=20261214-series" defer></script>
 </body>
 </html>

@@ -5,104 +5,141 @@
       {
         "path": "/domain-theory/tribute-2026/",
         "published": "2026-12-13",
+        "pinned": true,
         "label": "A Tribute to Domain Theory in 2026",
         "title": "A Tribute to Domain Theory in 2026"
       },
       {
         "path": "/domain-theory/amadio-curien-three-iterates/",
         "published": "2026-12-12",
+        "solved": "2026-12-12",
         "label": "The Amadio–Curien problem",
         "title": "The Amadio–Curien problem and the third stable endomorphism space"
+      },
+      {
+        "path": "/domain-theory/weak-hypercontinuity-and-scott-spectra/",
+        "published": "2026-11-23",
+        "solved": "2026-11-10",
+        "label": "Scott spectra and Problem 528",
+        "title": "Weak hypercontinuity and Scott spectra"
+      },
+      {
+        "path": "/domain-theory/zfc-fubini-counterexamples/",
+        "published": "2026-10-16",
+        "solved": "2026-10-16",
+        "label": "Fubini for continuous valuations",
+        "title": "Two ZFC Counterexamples to Fubini's Theorem for Continuous Valuations"
+      },
+      {
+        "path": "/domain-theory/core-compact-non-sober-dcpo/",
+        "published": "2026-10-16",
+        "solved": "2026-10-12",
+        "label": "A non-sober core-compact dcpo",
+        "title": "A Non-Sober Core-Compact Meet-Continuous dcpo"
+      },
+      {
+        "path": "/domain-theory/finite-valuation-approximable-domains/",
+        "published": "2026-08-08",
+        "solved": "2026-07-28",
+        "label": "The Jung–Tix problem",
+        "title": "Finite-valuation approximable domains and the Jung–Tix problem"
+      },
+      {
+        "path": "/domain-theory/rb-probability-powerdomains/",
+        "published": "2026-12-14",
+        "solved": "2026-07-05",
+        "label": "RB probability powerdomains",
+        "title": "When is a probability powerdomain an RB-domain?"
+      },
+      {
+        "path": "/domain-theory/fs-domains-are-not-always-rb-domains/",
+        "published": "2026-07-14",
+        "solved": "2026-06-26",
+        "label": "FS-domains vs. RB-domains",
+        "title": "FS-domains are not always RB-domains"
       },
       {
         "path": "/domain-theory/probabilistic-pcf-full-scott-model/",
         "published": "2026-12-06",
         "label": "Probabilistic PCF in the Full Scott Model",
         "title": "Probabilistic PCF in the Full Scott Model"
-      },
-      {
-        "path": "/domain-theory/finite-valuation-approximable-domains/",
-        "published": "2026-08-08",
-        "label": "Finite-valuation approximable domains",
-        "title": "Finite-valuation approximable domains and the Jung–Tix problem"
-      },
-      {
-        "path": "/domain-theory/fs-domains-are-not-always-rb-domains/",
-        "published": "2026-07-14",
-        "label": "FS-domains are not always RB-domains",
-        "title": "FS-domains are not always RB-domains"
       }
     ],
     "ai4math": [
       {
-        "path": "/ai4math/di-domain-classification/",
-        "published": "2026-11-25",
-        "label": "Stable categories of dI-domains",
-        "title": "Stable-retract-closed cartesian closed subcategories of countably based dI-domains"
-      },
-      {
-        "path": "/ai4math/scott-d-completable-spaces/",
-        "published": "2026-11-23",
-        "label": "Scott D-completable spaces",
-        "title": "Scott D-completable spaces"
-      },
-      {
-        "path": "/ai4math/weak-hypercontinuity-and-scott-spectra/",
-        "published": "2026-11-23",
-        "label": "Weak hypercontinuity and Scott spectra",
-        "title": "Weak hypercontinuity and Scott spectra"
-      },
-      {
-        "path": "/ai4math/algebraic-retract-representations-coherent-continuous-dcpos/",
-        "published": "2026-11-20",
-        "label": "Algebraic retract representations",
-        "title": "Algebraic retract representations of coherent continuous dcpos"
-      },
-      {
-        "path": "/ai4math/finite-separation-subprobability-powerdomains/",
-        "published": "2026-10-25",
-        "label": "Finite separation on subprobability powerdomains",
-        "title": "Finite separation on subprobability powerdomains"
-      },
-      {
-        "path": "/ai4math/point-continuous-central-valuations/",
-        "published": "2026-10-13",
-        "label": "Point-continuous and central valuations",
-        "title": "Point-Continuous and Central Valuations"
-      },
-      {
         "path": "/ai4math/formalizing-domain-theory-in-the-age-of-ai/",
         "published": "2026-08-09",
+        "pinned": true,
         "label": "Domain Theory in the age of AI",
         "title": "Formalizing Domain Theory in the Age of AI"
       },
       {
         "path": "/ai4math/coherence-homogeneity/",
         "published": "2026-08-04",
+        "group": "Lean4 (LLM+LEAN)",
         "label": "AI-assisted literature search",
         "title": "Why use AI for literature search? A coherence-space case study"
       },
       {
+        "path": "/ai4math/paper-to-lean/",
+        "published": "2026-08-01",
+        "group": "Lean4 (LLM+LEAN)",
+        "label": "Paper to Lean",
+        "title": "Paper to Lean: auditable translation from mathematical text to Lean 4"
+      },
+      {
+        "path": "/ai4math/di-domain-classification/",
+        "published": "2026-11-25",
+        "group": "Papers",
+        "label": "Stable categories of dI-domains",
+        "title": "Stable-retract-closed cartesian closed subcategories of countably based dI-domains"
+      },
+      {
+        "path": "/ai4math/scott-d-completable-spaces/",
+        "published": "2026-11-23",
+        "group": "Papers",
+        "label": "Scott D-completable spaces",
+        "title": "Scott D-completable spaces"
+      },
+      {
+        "path": "/ai4math/algebraic-retract-representations-coherent-continuous-dcpos/",
+        "published": "2026-11-20",
+        "group": "Papers",
+        "label": "Algebraic retract representations",
+        "title": "Algebraic retract representations of coherent continuous dcpos"
+      },
+      {
+        "path": "/ai4math/finite-separation-subprobability-powerdomains/",
+        "published": "2026-10-25",
+        "group": "Papers",
+        "label": "Finite separation on subprobability powerdomains",
+        "title": "Finite separation on subprobability powerdomains"
+      },
+      {
+        "path": "/ai4math/point-continuous-central-valuations/",
+        "published": "2026-10-13",
+        "group": "Papers",
+        "label": "Point-continuous and central valuations",
+        "title": "Point-Continuous and Central Valuations"
+      },
+      {
         "path": "/ai4math/lipschitz-yoneda-final-topology/",
         "published": "2026-08-02",
+        "group": "Papers",
         "label": "Lipschitz Yoneda final topology",
         "title": "Final topologies of Lipschitz Yoneda-continuous maps in Lean 4"
       },
       {
         "path": "/ai4math/rb-function-space-characterization/",
         "published": "2026-08-02",
+        "group": "Papers",
         "label": "RB function-space characterization",
         "title": "A function-space characterization of RB-domains in Lean 4"
       },
       {
-        "path": "/ai4math/paper-to-lean/",
-        "published": "2026-08-01",
-        "label": "Paper to Lean",
-        "title": "Paper to Lean: auditable translation from mathematical text to Lean 4"
-      },
-      {
         "path": "/ai4math/unit-interval-retracts/",
         "published": "2026-08-01",
+        "group": "Papers",
         "label": "Unit-interval retracts in Lean 4",
         "title": "Unit-interval retracts in Lean 4"
       }

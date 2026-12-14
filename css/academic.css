@@ -597,6 +597,48 @@ a:hover {
   text-transform: uppercase;
 }
 
+.article-nav:is([data-article-section="domain-theory"], [data-article-section="ai4math"]) {
+  gap: 2px;
+}
+
+.article-nav:is([data-article-section="domain-theory"], [data-article-section="ai4math"]) h3 {
+  margin: 14px 0 3px;
+}
+
+.article-nav:is([data-article-section="domain-theory"], [data-article-section="ai4math"]) a {
+  padding-block: 6px;
+  line-height: 1.45;
+}
+
+.article-nav[data-article-section="ai4math"] h3 {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.article-nav[data-article-section="ai4math"] a:first-child span {
+  font-weight: 600;
+}
+
+.topic-article .article-related {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (min-width: 851px) {
+  .topic-sidebar:is(.problem-series, .ai4math-series) {
+    align-self: stretch;
+  }
+
+  :is(.problem-series, .ai4math-series) .topic-sidebar-inner {
+    max-height: calc(100vh - 48px);
+    margin-left: -10px;
+    padding-left: 10px;
+    overflow-y: auto;
+  }
+}
+
 .sidebar-links {
   display: grid;
   gap: 7px;
